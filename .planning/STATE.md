@@ -5,22 +5,22 @@
 See: .planning/PROJECT.md (updated 2026-01-14)
 
 **Core value:** Determinism above all — same inputs always yield identical ordered results
-**Current focus:** Phase 12 — Documentation Updates
+**Current focus:** Phase 13 — Cross-Platform Testing
 **Current milestone:** v1.1 Completeness
 
 ## Current Position
 
-Phase: 12 of 16 (Documentation Updates)
+Phase: 13 of 16 (Cross-Platform Testing)
 Plan: Not yet planned
 Status: Ready to plan
-Last activity: 2026-01-15 — Plan 11-01: JSON Schema (complete)
+Last activity: 2026-01-15 — Plan 12-01: Documentation Updates (complete)
 
-Progress: ░░░░░░░░░░ 0% (Phase 12)
+Progress: ░░░░░░░░░░ 0% (Phase 13)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 29 (v1.0: 26, v1.1: 3)
+- Total plans completed: 31 (v1.0: 26, v1.1: 5)
 - Average duration: —
 - Total execution time: ~5 hours
 
@@ -29,11 +29,11 @@ Progress: ░░░░░░░░░░ 0% (Phase 12)
 | Milestone | Phase Range | Plans Complete | Status |
 |-----------|-------------|----------------|--------|
 | v1.0 MVP | 1-8 | 26/26 | Complete |
-| v1.1 Completeness | 9-16 | 3/18 | In progress |
+| v1.1 Completeness | 9-16 | 5/15 | In progress |
 
 **Recent Trend:**
-- Last 3 plans: 09-01, 10-01, 11-01
-- Trend: Phase 11 complete, Phase 12 next
+- Last 3 plans: 10-01, 11-01, 12-01
+- Trend: Phase 12 complete, Phase 13 next
 
 **Performance Baseline (from 05-05):**
 - Small (10 files): 7μs

@@ -31,8 +31,8 @@ None
 
 - [x] **Phase 9: SQLite Results** - Persist match results and scores to database
 - [x] **Phase 10: Path Normalization** - Cross-platform path handling
-- [ ] **Phase 11: JSON Schema** - Dynamic schema discovery flag
-- [ ] **Phase 12: Documentation Updates** - Update docs for new features
+- [x] **Phase 11: JSON Schema** - Dynamic schema discovery flag
+- [x] **Phase 12: Documentation Updates** - Update docs for new features
 - [ ] **Phase 13: Cross-Platform Testing** - Verify Windows/macOS path handling
 - [ ] **Phase 14: Integration Testing** - End-to-end with new features
 - [ ] **Phase 15: Performance Validation** - Ensure no regression
@@ -157,22 +157,20 @@ Plans:
 ### Phase 11: JSON Schema
 **Goal**: Add --json-schema flag for dynamic schema discovery
 **Depends on**: Phase 10
-**Research**: Unlikely (static JSON schema)
-**Plans**: TBD
+**Research**: Complete
+**Plans**: 1 plan
 
 Plans:
-- [ ] 11-01: Define JSON schema for output
-- [ ] 11-02: Add --json-schema CLI flag
+- [x] 11-01: Add --json-schema CLI flag and static schema output
 
 ### Phase 12: Documentation Updates
 **Goal**: Update README, MANUAL, and rustdoc for new features
 **Depends on**: Phase 11
-**Research**: Unlikely
-**Plans**: TBD
+**Research**: Complete
+**Plans**: 1 plan
 
 Plans:
-- [ ] 12-01: Update README.md with new features
-- [ ] 12-02: Update MANUAL.md with schema and persistence docs
+- [x] 12-01: Update README.md and MANUAL.md with v1.1 features
 
 ### Phase 13: Cross-Platform Testing
 **Goal**: Verify Windows/macOS path handling works correctly
@@ -231,11 +229,11 @@ Plans:
 | 9. SQLite Results | v1.1 | 1/1 | **Complete** | 2026-01-15 |
 | 10. Path Normalization | v1.1 | 1/1 | **Complete** | 2026-01-15 |
 | 11. JSON Schema | v1.1 | 1/1 | **Complete** | 2026-01-15 |
-| 12. Documentation Updates | v1.1 | 0/2 | Not started | - |
+| 12. Documentation Updates | v1.1 | 1/1 | **Complete** | 2026-01-15 |
 | 13. Cross-Platform Testing | v1.1 | 0/2 | Not started | - |
 | 14. Integration Testing | v1.1 | 0/2 | Not started | - |
 | 15. Performance Validation | v1.1 | 0/2 | Not started | - |
 | 16. Release Preparation | v1.1 | 0/3 | Not started | - |
 
 **v1.0 MVP: 26/26 plans complete**
-**v1.1 Completeness: 3/15 plans — Phase 12 next**
+**v1.1 Completeness: 5/15 plans — Phase 13 next**
