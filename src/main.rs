@@ -604,4 +604,130 @@ mod tests {
         // Verify it's valid JSON (serde_json can parse it)
         let _parsed: serde_json::Value = serde_json::from_str(schema).unwrap();
     }
+
+    #[test]
+    fn test_json_output_with_results_persistence() {
+        // Integration test: JSON output with results persistence to database
+        // Creates in-memory database with full schema
+        let conn = Connection::open_in_memory().unwrap();
+
+        // Manually create the schema (mimicking init_db)
+        conn.execute(
+            "CREATE TABLE executions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                execution_id TEXT NOT NULL UNIQUE,
+                timestamp INTEGER NOT NULL,
+                query TEXT NOT NULL,
+                root TEXT NOT NULL,
+                \"limit\" INTEGER NOT NULL,
+                total_matches INTEGER NOT NULL,
+                json_output BOOLEAN NOT NULL
+            )",
+            [],
+        ).unwrap();
+
+        conn.execute(
+            "CREATE TABLE results (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                execution_id TEXT NOT NULL,
+                path TEXT NOT NULL,
+                score INTEGER NOT NULL,
+                reason TEXT NOT NULL,
+                FOREIGN KEY (execution_id) REFERENCES executions(execution_id) ON DELETE CASCADE
+            )",
+            [],
+        ).unwrap();
+
+        // Simulate the JSON output flow
+        let exec_id = "test-integration-123";
+        let query = "src";
+        let root = "./test-project";
+        let limit = 10;
+
+        // Simulate score_paths_with_metadata() output
+        let scored_paths = vec![
+            ("src/main.rs", 100, "filename"),
+            ("src/lib.rs", 95, "filename"),
+            ("src/utils/helpers.rs", 85, "path"),
+            ("README.md", 60, "extension"),
+            ("src/config.rs", 75, "both"),
+        ];
+
+        // Log execution metadata
+        log_execution(&conn, exec_id, query, root, limit, scored_paths.len(), true);
+
+        // Prepare results for database (with path normalization)
+        let results_for_db: Vec<(String, i64, String)> = scored_paths
+            .iter()
+            .map(|(path, score, reason)| {
+                (normalize_path(path), *score, reason.to_string())
+            })
+            .collect();
+
+        // Log results to database
+        log_results(&conn, exec_id, &results_for_db);
+
+        // Verify executions table has correct metadata
+        let mut stmt = conn
+            .prepare("SELECT query, root, \"limit\", total_matches, json_output FROM executions WHERE execution_id = ?1")
+            .unwrap();
+
+        let exec_metadata: (String, String, i64, i64, bool) = stmt
+            .query_row([exec_id], |row| {
+                Ok((
+                    row.get(0)?,
+                    row.get(1)?,
+                    row.get(2)?,
+                    row.get(3)?,
+                    row.get(4)?,
+                ))
+            })
+            .unwrap();
+
+        assert_eq!(exec_metadata.0, query, "Query should match");
+        assert_eq!(exec_metadata.1, root, "Root should match");
+        assert_eq!(exec_metadata.2, limit as i64, "Limit should match");
+        assert_eq!(exec_metadata.3, scored_paths.len() as i64, "Total matches should count scored paths");
+        assert_eq!(exec_metadata.4, true, "json_output should be true");
+
+        // Verify results table has all matches with correct data
+        let mut stmt = conn
+            .prepare("SELECT path, score, reason FROM results WHERE execution_id = ?1 ORDER BY score DESC")
+            .unwrap();
+
+        let db_results: Vec<(String, i64, String)> = stmt
+            .query_map([exec_id], |row| {
+                Ok((
+                    row.get(0)?,
+                    row.get(1)?,
+                    row.get(2)?,
+                ))
+            })
+            .unwrap()
+            .map(|r| r.unwrap())
+            .collect();
+
+        assert_eq!(db_results.len(), scored_paths.len(), "Should have all scored paths in database");
+
+        // Verify each result (sorted by score descending)
+        assert_eq!(db_results[0].0, "src/main.rs", "First result path should be normalized");
+        assert_eq!(db_results[0].1, 100, "First result score should match");
+        assert_eq!(db_results[0].2, "filename", "First result reason should match");
+
+        assert_eq!(db_results[1].0, "src/lib.rs");
+        assert_eq!(db_results[1].1, 95);
+        assert_eq!(db_results[1].2, "filename");
+
+        assert_eq!(db_results[2].0, "src/utils/helpers.rs", "Path should be normalized with forward slashes");
+        assert_eq!(db_results[2].1, 85);
+        assert_eq!(db_results[2].2, "path");
+
+        assert_eq!(db_results[3].0, "src/config.rs");
+        assert_eq!(db_results[3].1, 75);
+        assert_eq!(db_results[3].2, "both");
+
+        assert_eq!(db_results[4].0, "README.md");
+        assert_eq!(db_results[4].1, 60);
+        assert_eq!(db_results[4].2, "extension");
+    }
 }
