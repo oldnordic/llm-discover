@@ -35,7 +35,7 @@ None
 - [x] **Phase 12: Documentation Updates** - Update docs for new features
 - [x] **Phase 13: Cross-Platform Testing** - Document cross-platform path behavior
 - [x] **Phase 14: Integration Testing** - End-to-end with new features
-- [ ] **Phase 15: Performance Validation** - Ensure no regression
+- [x] **Phase 15: Performance Validation** - Ensure no regression
 - [ ] **Phase 16: Release Preparation** - Version bump, changelog, tag
 
 ## Phase Details
@@ -194,11 +194,10 @@ Plans:
 **Goal**: Ensure no performance regression from SQLite writes
 **Depends on**: Phase 14
 **Research**: Unlikely
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 15-01: Benchmark with results persistence
-- [ ] 15-02: Compare to v1.0 baseline
+- [x] 15-01: Benchmark with results persistence and compare to baseline
 
 ### Phase 16: Release Preparation
 **Goal**: Version bump, changelog, and release tag
@@ -229,8 +228,8 @@ Plans:
 | 12. Documentation Updates | v1.1 | 1/1 | **Complete** | 2026-01-15 |
 | 13. Cross-Platform Testing | v1.1 | 1/1 | **Complete** | 2026-01-16 |
 | 14. Integration Testing | v1.1 | 1/1 | **Complete** | 2026-01-16 |
-| 15. Performance Validation | v1.1 | 0/2 | Not started | - |
+| 15. Performance Validation | v1.1 | 1/1 | **Complete** | 2026-01-16 |
 | 16. Release Preparation | v1.1 | 0/3 | Not started | - |
 
 **v1.0 MVP: 26/26 plans complete**
-**v1.1 Completeness: 7/10 plans — Phase 15 next**
+**v1.1 Completeness: 8/10 plans — Phase 16 next**
