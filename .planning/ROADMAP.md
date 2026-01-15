@@ -29,8 +29,8 @@ None
 
 </details>
 
-- [ ] **Phase 9: SQLite Results** - Persist match results and scores to database
-- [ ] **Phase 10: Path Normalization** - Cross-platform path handling
+- [x] **Phase 9: SQLite Results** - Persist match results and scores to database
+- [x] **Phase 10: Path Normalization** - Cross-platform path handling
 - [ ] **Phase 11: JSON Schema** - Dynamic schema discovery flag
 - [ ] **Phase 12: Documentation Updates** - Update docs for new features
 - [ ] **Phase 13: Cross-Platform Testing** - Verify Windows/macOS path handling
@@ -139,23 +139,20 @@ Plans:
 ### Phase 9: SQLite Results
 **Goal**: Persist match results and scores to database for historical queries
 **Depends on**: Phase 8
-**Research**: Unlikely (extends existing SQLite schema)
-**Plans**: TBD
+**Research**: Complete
+**Plans**: 1 plan
 
 Plans:
-- [ ] 09-01: Add results table schema
-- [ ] 09-02: Persist results on each execution
-- [ ] 09-03: Query API for historical results
+- [x] 09-01: Add results table schema and persistence
 
 ### Phase 10: Path Normalization
 **Goal**: Cross-platform path handling (Windows \ to /)
 **Depends on**: Phase 9
-**Research**: Unlikely (std::path::MAIN_SEPARATOR)
-**Plans**: TBD
+**Research**: Complete
+**Plans**: 1 plan
 
 Plans:
-- [ ] 10-01: Implement path normalization function
-- [ ] 10-02: Apply normalization to all output paths
+- [x] 10-01: Implement path normalization function and apply to outputs
 
 ### Phase 11: JSON Schema
 **Goal**: Add --json-schema flag for dynamic schema discovery
@@ -231,8 +228,8 @@ Plans:
 | 6. CLI Polish | v1.0 | 3/3 | **Complete** | 2026-01-15 |
 | 7. Integration Prep | v1.0 | 2/2 | **Complete** | 2026-01-15 |
 | 8. Validation | v1.0 | 3/3 | **Complete** | 2026-01-15 |
-| 9. SQLite Results | v1.1 | 0/3 | Not started | - |
-| 10. Path Normalization | v1.1 | 0/2 | Not started | - |
+| 9. SQLite Results | v1.1 | 1/1 | **Complete** | 2026-01-15 |
+| 10. Path Normalization | v1.1 | 1/1 | **Complete** | 2026-01-15 |
 | 11. JSON Schema | v1.1 | 0/2 | Not started | - |
 | 12. Documentation Updates | v1.1 | 0/2 | Not started | - |
 | 13. Cross-Platform Testing | v1.1 | 0/2 | Not started | - |
@@ -241,4 +238,4 @@ Plans:
 | 16. Release Preparation | v1.1 | 0/3 | Not started | - |
 
 **v1.0 MVP: 26/26 plans complete**
-**v1.1 Completeness: 0/18 plans — Ready to plan**
+**v1.1 Completeness: 2/16 plans — Phase 11 next**
