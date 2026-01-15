@@ -184,12 +184,11 @@ Plans:
 ### Phase 14: Integration Testing
 **Goal**: End-to-end testing with all new features
 **Depends on**: Phase 13
-**Research**: Unlikely
-**Plans**: TBD
+**Research**: Complete (no new research needed)
+**Plans**: 1 plan
 
 Plans:
-- [ ] 14-01: Integration tests for SQLite results
-- [ ] 14-02: Integration tests for --json-schema
+- [ ] 14-01: Integration tests for v1.1 features
 
 ### Phase 15: Performance Validation
 **Goal**: Ensure no performance regression from SQLite writes
@@ -229,9 +228,9 @@ Plans:
 | 11. JSON Schema | v1.1 | 1/1 | **Complete** | 2026-01-15 |
 | 12. Documentation Updates | v1.1 | 1/1 | **Complete** | 2026-01-15 |
 | 13. Cross-Platform Testing | v1.1 | 1/1 | **Complete** | 2026-01-16 |
-| 14. Integration Testing | v1.1 | 0/2 | Not started | - |
+| 14. Integration Testing | v1.1 | 0/1 | Not started | - |
 | 15. Performance Validation | v1.1 | 0/2 | Not started | - |
 | 16. Release Preparation | v1.1 | 0/3 | Not started | - |
 
 **v1.0 MVP: 26/26 plans complete**
-**v1.1 Completeness: 6/13 plans — Phase 14 next**
+**v1.1 Completeness: 6/12 plans — Phase 14 ready to execute**
