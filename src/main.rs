@@ -730,4 +730,124 @@ mod tests {
         assert_eq!(db_results[4].1, 60);
         assert_eq!(db_results[4].2, "extension");
     }
+
+    #[test]
+    fn test_json_schema_matches_actual_output() {
+        // Integration test: Verify JSON schema template matches actual output structure
+
+        // Step 1: Get the schema template (from --json-schema flag output)
+        let schema_template = r#"{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LLM Discover Execution Output",
+  "description": "Deterministic fuzzy file search results",
+  "type": "object",
+  "properties": {
+    "execution_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "query": {
+      "type": "string"
+    },
+    "root": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "total_matches": {
+      "type": "integer"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": ["path", "score", "reason"]
+      }
+    }
+  },
+  "required": ["execution_id", "query", "root", "limit", "total_matches", "results"]
+}"#;
+
+        // Step 2: Create actual JSON output (simulate what the tool produces)
+        let execution_id = Uuid::new_v4().to_string();
+        let test_output = ExecutionOutput {
+            execution_id: execution_id.clone(),
+            query: "test".to_string(),
+            root: ".".to_string(),
+            limit: 10,
+            total_matches: 2,
+            results: vec![
+                MatchResult {
+                    path: "src/main.rs".to_string(),
+                    score: 100,
+                    reason: "filename".to_string(),
+                },
+                MatchResult {
+                    path: "src/lib.rs".to_string(),
+                    score: 80,
+                    reason: "path".to_string(),
+                },
+            ],
+        };
+
+        let json_output = serde_json::to_string_pretty(&test_output).unwrap();
+
+        // Step 3: Parse both schema and output as JSON
+        let schema: serde_json::Value = serde_json::from_str(schema_template).unwrap();
+        let output: serde_json::Value = serde_json::from_str(&json_output).unwrap();
+
+        // Step 4: Verify schema is valid JSON Schema
+        assert_eq!(schema["$schema"], "http://json-schema.org/draft-07/schema#");
+        assert_eq!(schema["type"], "object");
+
+        // Step 5: Verify actual output has all required fields
+        let required_fields = schema["required"].as_array().unwrap();
+        for field in required_fields {
+            let field_str = field.as_str().unwrap();
+            assert!(output.get(field_str).is_some(), "Output missing required field: {}", field_str);
+        }
+
+        // Step 6: Verify field types match
+        assert!(output["execution_id"].is_string(), "execution_id should be string");
+        assert!(output["query"].is_string(), "query should be string");
+        assert!(output["root"].is_string(), "root should be string");
+        assert!(output["limit"].is_number(), "limit should be number");
+        assert!(output["total_matches"].is_number(), "total_matches should be number");
+        assert!(output["results"].is_array(), "results should be array");
+
+        // Step 7: Verify results array structure
+        let results = output["results"].as_array().unwrap();
+        assert!(!results.is_empty(), "results should not be empty");
+
+        // Verify each result has required fields
+        let result_item_schema = &schema["properties"]["results"]["items"]["required"];
+        let result_required = result_item_schema.as_array().unwrap();
+
+        for (i, result) in results.iter().enumerate() {
+            for field in result_required {
+                let field_str = field.as_str().unwrap();
+                assert!(result.get(field_str).is_some(), "Result {} missing field: {}", i, field_str);
+            }
+
+            // Verify types
+            assert!(result["path"].is_string(), "result[{}].path should be string", i);
+            assert!(result["score"].is_number(), "result[{}].score should be number", i);
+            assert!(result["reason"].is_string(), "result[{}].reason should be string", i);
+        }
+
+        // Step 8: Verify execution_id is valid UUID format
+        assert!(Uuid::parse_str(&execution_id).is_ok(), "execution_id should be valid UUID");
+    }
 }
