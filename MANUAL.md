@@ -98,7 +98,33 @@ All file paths in output are normalized to use forward slashes (`/`), regardless
 
 **Purpose:** Cross-platform consistency for LLM consumption and querying.
 
-**Tested:** Paths on Linux use forward slashes. Windows behavior inferred from string replacement implementation.
+**Implementation:**
+- Uses `String::replace('\\', "/")` - simple character substitution
+- Runs on output paths only (after scoring)
+- Does not affect file system operations
+
+### Platform Behavior
+
+**Linux:**
+- Input paths from filesystem use `/`
+- normalize_path() passes through unchanged
+- Output uses `/` (native format)
+
+**Windows:**
+- Input paths from filesystem use `\`
+- normalize_path() converts to `/`
+- Output uses `/` (normalized for cross-platform consistency)
+
+**macOS:**
+- Same behavior as Linux (native `/`)
+- No conversion needed
+
+**Why String Replacement:**
+- Simple, deterministic, zero dependencies
+- Works on any platform (the character replacement is platform-agnostic)
+- Does not rely on std::path::MainSeparator which varies by platform
+
+**Tested:** Paths on Linux use forward slashes. Windows behavior inferred from deterministic string replacement implementation.
 
 ### Determinism
 
