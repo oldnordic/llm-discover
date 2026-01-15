@@ -126,6 +126,22 @@ All file paths in output are normalized to use forward slashes (`/`), regardless
 
 **Tested:** Paths on Linux use forward slashes. Windows behavior inferred from deterministic string replacement implementation.
 
+### Test Verification
+
+```bash
+$ cargo test normalize_path -- --nocapture
+
+running 4 tests
+test lib::tests::test_normalize_path_empty ... ok
+test lib::tests::test_normalize_path_forward_slash ... ok
+test lib::tests::test_normalize_path_backslash ... ok
+test lib::tests::test_normalize_path_mixed_separators ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured
+```
+
+The `test_normalize_path_backslash` test uses backslash string literals on Linux, confirming the conversion logic without requiring a Windows host.
+
 ### Determinism
 
 **Tested:** Ran `llm-discover -q main -r ./src` three times. Output was identical.
