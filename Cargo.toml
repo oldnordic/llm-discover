@@ -1,0 +1,31 @@
+[package]
+name = "llm-discover"
+version = "1.1.0"
+edition = "2021"
+description = "LLM-native file discovery tool with deterministic fuzzy matching"
+license = "MIT"
+
+[lib]
+name = "llm_discover"
+path = "src/lib.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+ignore = "0.4"
+skim = "0.10"
+fuzzy-matcher = "0.3"
+uuid = { version = "1.10", features = ["v4"] }
+rusqlite = "0.32"
+globset = "0.4"
+
+[[bin]]
+name = "llm-discover"
+path = "src/main.rs"
+
+[dev-dependencies]
+
+[[bench]]
+name = "bench"
+harness = false
