@@ -112,7 +112,7 @@ fn matches_glob(path: &str, globset: &Option<GlobSet>) -> bool {
 
 /// Initialize the execution logging database
 /// Creates the executions table and indexes if they don't exist
-fn init_db() -> Option<Connection> {
+pub(crate) fn init_db() -> Option<Connection> {
     let db_path = "execution_log.db";
 
     match Connection::open(db_path) {
@@ -177,7 +177,7 @@ fn init_db() -> Option<Connection> {
 }
 
 /// Log execution metadata to the database
-fn log_execution(
+pub(crate) fn log_execution(
     conn: &Connection,
     execution_id: &str,
     query: &str,
@@ -202,7 +202,7 @@ fn log_execution(
 
 /// Log individual match results to the database
 /// Uses a transaction for efficient bulk insertion
-fn log_results(
+pub(crate) fn log_results(
     conn: &Connection,
     execution_id: &str,
     results: &[(String, i64, String)],  // (path, score, reason)
