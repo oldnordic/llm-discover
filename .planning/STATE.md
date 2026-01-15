@@ -5,22 +5,22 @@
 See: .planning/PROJECT.md (updated 2026-01-14)
 
 **Core value:** Determinism above all — same inputs always yield identical ordered results
-**Current focus:** Phase 11 — JSON Schema
+**Current focus:** Phase 12 — Documentation Updates
 **Current milestone:** v1.1 Completeness
 
 ## Current Position
 
-Phase: 11 of 16 (JSON Schema)
+Phase: 12 of 16 (Documentation Updates)
 Plan: Not yet planned
 Status: Ready to plan
-Last activity: 2026-01-15 — Plan 10-01: Path Normalization (complete)
+Last activity: 2026-01-15 — Plan 11-01: JSON Schema (complete)
 
-Progress: ░░░░░░░░░░ 0% (Phase 11)
+Progress: ░░░░░░░░░░ 0% (Phase 12)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 28 (v1.0: 26, v1.1: 2)
+- Total plans completed: 29 (v1.0: 26, v1.1: 3)
 - Average duration: —
 - Total execution time: ~5 hours
 
@@ -29,11 +29,11 @@ Progress: ░░░░░░░░░░ 0% (Phase 11)
 | Milestone | Phase Range | Plans Complete | Status |
 |-----------|-------------|----------------|--------|
 | v1.0 MVP | 1-8 | 26/26 | Complete |
-| v1.1 Completeness | 9-16 | 2/18 | In progress |
+| v1.1 Completeness | 9-16 | 3/18 | In progress |
 
 **Recent Trend:**
-- Last 3 plans: 08-03, 09-01, 10-01
-- Trend: Phase 10 complete, Phase 11 next
+- Last 3 plans: 09-01, 10-01, 11-01
+- Trend: Phase 11 complete, Phase 12 next
 
 **Performance Baseline (from 05-05):**
 - Small (10 files): 7μs
@@ -56,6 +56,7 @@ Recent decisions affecting current work:
 - **v1.1 scope**: Features discovered during post-validation testing (SQLite results, path normalization, JSON schema)
 - **Results persistence**: Only persist when --json flag set (scores available); non-JSON mode skips persistence (09-01)
 - **Path normalization**: Use simple string replacement `path.replace('\\', "/")` instead of std::path; apply after scoring only to output paths (10-01)
+- **JSON Schema**: Static embedded schema using early-exit pattern; no new dependencies; both `--json-schema` and `-s` aliases (11-01)
 
 ### Roadmap Evolution
 

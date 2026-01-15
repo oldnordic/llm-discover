@@ -230,7 +230,7 @@ Plans:
 | 8. Validation | v1.0 | 3/3 | **Complete** | 2026-01-15 |
 | 9. SQLite Results | v1.1 | 1/1 | **Complete** | 2026-01-15 |
 | 10. Path Normalization | v1.1 | 1/1 | **Complete** | 2026-01-15 |
-| 11. JSON Schema | v1.1 | 0/2 | Not started | - |
+| 11. JSON Schema | v1.1 | 1/1 | **Complete** | 2026-01-15 |
 | 12. Documentation Updates | v1.1 | 0/2 | Not started | - |
 | 13. Cross-Platform Testing | v1.1 | 0/2 | Not started | - |
 | 14. Integration Testing | v1.1 | 0/2 | Not started | - |
@@ -238,4 +238,4 @@ Plans:
 | 16. Release Preparation | v1.1 | 0/3 | Not started | - |
 
 **v1.0 MVP: 26/26 plans complete**
-**v1.1 Completeness: 2/16 plans — Phase 11 next**
+**v1.1 Completeness: 3/15 plans — Phase 12 next**
