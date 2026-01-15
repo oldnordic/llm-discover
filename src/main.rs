@@ -10,7 +10,7 @@ use rusqlite::Connection;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 // Use the library
-use llm_discover::score_paths;
+use llm_discover::{score_paths, normalize_path};
 
 #[derive(Serialize)]
 struct MatchResult {
@@ -299,7 +299,7 @@ fn main() {
             let results_for_db: Vec<(String, i64, String)> = scored
                 .iter()
                 .map(|(path, score, reason)| {
-                    (path.clone(), *score, format!("{:?}", reason).to_lowercase())
+                    (normalize_path(path), *score, format!("{:?}", reason).to_lowercase())
                 })
                 .collect();
             log_results(conn, &execution_id, &results_for_db);
@@ -308,7 +308,7 @@ fn main() {
         let results_json: Vec<MatchResult> = scored
             .iter()
             .map(|(path, score, reason)| MatchResult {
-                path: path.clone(),
+                path: normalize_path(path),
                 reason: format!("{:?}", reason).to_lowercase(),
                 score: *score,
             })
@@ -330,7 +330,7 @@ fn main() {
             println!("No matches found");
         } else {
             for path in results {
-                println!("{}", path);
+                println!("{}", normalize_path(&path));
             }
         }
     }
