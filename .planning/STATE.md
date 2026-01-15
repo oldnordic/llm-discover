@@ -5,22 +5,22 @@
 See: .planning/PROJECT.md (updated 2026-01-14)
 
 **Core value:** Determinism above all — same inputs always yield identical ordered results
-**Current focus:** Phase 16 — Release Preparation
-**Current milestone:** v1.1 Completeness
+**Current focus:** v1.1 Completeness milestone complete
+**Current milestone:** v1.1 Completeness (complete)
 
 ## Current Position
 
-Phase: 16 of 16 (Release Preparation)
-Plan: Not yet planned
-Status: Ready to plan
-Last activity: 2026-01-16 — Plan 15-01: Performance Validation (complete)
+Phase: 16 of 16 (Release Preparation) - COMPLETE
+Plan: 1 of 1
+Status: Phase complete - Milestone complete
+Last activity: 2026-01-16 — Plan 16-01: Release Preparation (complete)
 
-Progress: ██████████ 100% (Phase 15)
+Progress: ██████████ 100% (Phase 16)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 34 (v1.0: 26, v1.1: 8)
+- Total plans completed: 35 (v1.0: 26, v1.1: 9)
 - Average duration: —
 - Total execution time: ~5 hours
 
@@ -29,11 +29,11 @@ Progress: ██████████ 100% (Phase 15)
 | Milestone | Phase Range | Plans Complete | Status |
 |-----------|-------------|----------------|--------|
 | v1.0 MVP | 1-8 | 26/26 | Complete |
-| v1.1 Completeness | 9-16 | 8/10 | In progress |
+| v1.1 Completeness | 9-16 | 9/10 | In progress |
 
 **Recent Trend:**
-- Last 3 plans: 13-01, 14-01, 15-01
-- Trend: Phase 15 complete, Phase 16 next
+- Last 3 plans: 14-01, 15-01, 16-01
+- Trend: Phase 16 complete, v1.1.0 released
 
 **Performance Baseline (from 05-05):**
 - Small (10 files): 7μs
@@ -78,6 +78,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-15
-Stopped at: Phase 10 planned (10-01 Path Normalization)
+Last session: 2026-01-16
+Stopped at: Phase 16 complete, v1.1.0 released
 Resume file: None

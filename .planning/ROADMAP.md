@@ -3,7 +3,7 @@
 ## Milestones
 
 - ✅ **v1.0 MVP** - Phases 1-8 (shipped 2026-01-15)
-- 🚧 **v1.1 Completeness** - Phases 9-16 (in progress)
+- ✅ **v1.1 Completeness** - Phases 9-16 (shipped 2026-01-16)
 
 ## Overview
 
@@ -36,7 +36,7 @@ None
 - [x] **Phase 13: Cross-Platform Testing** - Document cross-platform path behavior
 - [x] **Phase 14: Integration Testing** - End-to-end with new features
 - [x] **Phase 15: Performance Validation** - Ensure no regression
-- [ ] **Phase 16: Release Preparation** - Version bump, changelog, tag
+- [x] **Phase 16: Release Preparation** - Version bump, changelog, tag
 
 ## Phase Details
 
@@ -229,7 +229,7 @@ Plans:
 | 13. Cross-Platform Testing | v1.1 | 1/1 | **Complete** | 2026-01-16 |
 | 14. Integration Testing | v1.1 | 1/1 | **Complete** | 2026-01-16 |
 | 15. Performance Validation | v1.1 | 1/1 | **Complete** | 2026-01-16 |
-| 16. Release Preparation | v1.1 | 0/3 | Not started | - |
+| 16. Release Preparation | v1.1 | 1/1 | **Complete** | 2026-01-16 |
 
 **v1.0 MVP: 26/26 plans complete**
-**v1.1 Completeness: 8/10 plans — Phase 16 next**
+**v1.1 Completeness: 9/10 plans complete — Milestone complete!**
