@@ -93,6 +93,23 @@ SELECT * FROM results WHERE execution_id = '<uuid>';
 - **Logging:** Writes to `execution_log.db` in working directory
 - **.gitignore:** Respects `.gitignore` (tested by adding one to exclude `target/`)
 
+## Testing
+
+**Path Normalization Tests (Linux):**
+- Forward slash paths remain unchanged: `src/main.rs` → `src/main.rs`
+- Backslash paths converted: `src\main.rs` → `src/main.rs`
+- Mixed separators normalized: `a\b/c/d` → `a/b/c/d`
+- Empty strings handled: `` → ``
+
+**Test Execution:**
+```bash
+cargo test normalize_path
+# Running 4 tests on Linux (x86_64-unknown-linux-gnu)
+# All tests pass
+```
+
+These tests verify the string replacement logic works correctly. Windows paths are tested using backslash literals on Linux, confirming the conversion behavior without requiring Windows.
+
 ## What I Did NOT Test
 
 - Large file trees (>1000 files)
