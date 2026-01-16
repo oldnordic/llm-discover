@@ -31,7 +31,7 @@ struct ExecutionOutput {
 
 #[derive(Parser)]
 #[command(name = "llm-discover")]
-#[command(version = "0.1.0")]
+#[command(version = "1.1.0")]
 #[command(
     about = "LLM-native file discovery tool with deterministic fuzzy matching",
     long_about = "llm-discover finds files using fuzzy matching with stable, deterministic output.
